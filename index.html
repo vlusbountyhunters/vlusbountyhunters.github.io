@@ -72,14 +72,14 @@
         <span id="ops-updated">Establishing secure uplink...</span>
       </div>
       <div class="deck-grid">
-        <article class="cam-panel">
+        <article class="cam-panel" id="cantina-cam" style="scroll-margin-top: 6rem">
           <div class="panel-bar">
             <span class="pt"><i class="fa-solid fa-video" aria-hidden="true"></i> Cantina Cam &middot; Dareth, Tatooine</span>
             <span class="live-dot" id="cam-live-tag"><i></i><b id="cam-status-text">Connecting</b></span>
           </div>
           <div class="cam-frame">
             <video id="cam-video" muted playsinline autoplay controls></video>
-            <div class="cam-offline" id="cam-offline"><i class="fa-solid fa-satellite-dish" aria-hidden="true"></i><p>Cantina feed will return shortly</p></div>
+            <div class="cam-offline" id="cam-offline"><i class="fa-solid fa-satellite-dish" aria-hidden="true"></i><p>Camera offline. The feed will retry automatically.</p><button type="button" class="button secondary" id="cam-retry">Retry camera</button></div>
           </div>
         </article>
         <article class="console-panel">
@@ -167,7 +167,7 @@
     <a href="https://shadowofmandalore.com/forgot_password.php" target="_blank" rel="noopener" style="color:#b9cce8;text-decoration:none;font-size:.9rem;padding:2px 16px;border-right:1px solid rgba(140,155,180,.3);">Account services</a>
     <a href="https://vlusbountyhunters.github.io" style="color:#b9cce8;text-decoration:none;font-size:.9rem;padding:2px 16px;border-right:1px solid rgba(140,155,180,.3);">VLU Bounty Hunters</a>
     <a href="https://shadowofmandalore.com" target="_blank" rel="noopener" style="color:#b9cce8;text-decoration:none;font-size:.9rem;padding:2px 16px;border-right:1px solid rgba(140,155,180,.3);">Shadow of Mandalore</a>
-    <a href="https://shadowofmandalore.com/cantina/" target="_blank" rel="noopener" style="color:#b9cce8;text-decoration:none;font-size:.9rem;padding:2px 16px;">Live Cam</a>
+    <a href="index.html#cantina-cam" target="_blank" rel="noopener" style="color:#b9cce8;text-decoration:none;font-size:.9rem;padding:2px 16px;">Cantina Cam</a>
   </div>
   <div class="vlu-banner" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:16px;margin:18px auto 24px;line-height:0">
     <a href="https://nostalgic.gg/en/star-wars-galaxies/swg-shadow-of-mandalore#vote" target="_blank" rel="noopener">

@@ -94,31 +94,57 @@
   const tag=document.getElementById('cam-live-tag');
   const statusText=document.getElementById('cam-status-text');
   if(!video||!tag) return;
-  let lastTime=-1,stallTicks=0;
+  let hls=null,retryTimer,stallTimer;
+  const retry=document.getElementById('cam-retry');
 
   function setLive(live){
     if(live){ tag.classList.add('online'); statusText.textContent='Live'; if(offline)offline.classList.remove('show'); }
     else{ tag.classList.remove('online'); statusText.textContent=offline?'Offline':'Connecting'; if(offline)offline.classList.add('show'); }
   }
 
+  function disconnected(){
+    clearTimeout(stallTimer);
+    setLive(false);
+    if(!retryTimer) retryTimer=setTimeout(attach,60000);
+  }
   function attach(){
+    clearTimeout(retryTimer);
+    retryTimer=null;
+    clearTimeout(stallTimer);
+    if(hls){hls.destroy();hls=null;}
+    statusText.textContent='Connecting';
+    if(offline)offline.classList.remove('show');
+    stallTimer=setTimeout(disconnected,15000);
     if(window.Hls&&Hls.isSupported()){
-      const hls=new Hls({liveSyncDuration:3});
+      hls=new Hls({liveSyncDuration:3});
+      hls.on(Hls.Events.ERROR,(evt,data)=>{ if(data.fatal) disconnected(); });
       hls.loadSource(STREAM_URL);
       hls.attachMedia(video);
-      hls.on(Hls.Events.ERROR,(evt,data)=>{ if(data.fatal) setLive(false); });
     }else if(video.canPlayType('application/vnd.apple.mpegurl')){
       video.src=STREAM_URL;
     }
-    video.play().catch(function(){});
+    video.play().catch(function(error){
+      if(error.name==='NotAllowedError'){
+        clearTimeout(stallTimer);
+        statusText.textContent='Press play';
+      }
+    });
   }
 
-  setInterval(function(){
-    const t=video.currentTime;
-    if(t>0&&t>lastTime){ setLive(true); stallTicks=0; }
-    else{ stallTicks++; if(stallTicks>=6) setLive(false); }
-    lastTime=t;
-  },2000);
+  video.addEventListener('playing',function(){
+    clearTimeout(stallTimer);
+    clearTimeout(retryTimer);
+    retryTimer=null;
+    setLive(true);
+  });
+  video.addEventListener('waiting',function(){
+    if(!video.paused && !retryTimer){
+      clearTimeout(stallTimer);
+      stallTimer=setTimeout(disconnected,15000);
+    }
+  });
+  video.addEventListener('error',disconnected);
+  if(retry)retry.addEventListener('click',attach);
 
   attach();
 })();
